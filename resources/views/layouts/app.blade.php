@@ -71,6 +71,8 @@
     </a>
     <button class="burger" id="burger" aria-label="menu" aria-expanded="false">☰</button>
     <nav id="menu" aria-label="Main">
+      <button type="button" class="drawer-only menu-close" id="close" aria-label="close">✕</button>
+      <img class="drawer-only menu-logo" src="{{ asset('images/logo-beige.png') }}" alt="" width="127" height="85">
       <a href="{{ l() }}">{{ __('home') }}</a>
       <a href="{{ l('/about') }}">{{ __('about') }}</a>
       <a href="{{ l('/shop') }}">{{ __('shop') }}</a>
