@@ -3,7 +3,7 @@
 // Central store settings. Any image value may be a file in public/images OR a full https URL.
 return [
     // WhatsApp number in international format, digits only.
-    'whatsapp' => env('ASYA_WHATSAPP', '905000000000'),
+    'whatsapp' => env('ASYA_WHATSAPP', '201126721268'),
 
     // Bcrypt hash of the dashboard password.
     'admin_password_hash' => env('ASYA_ADMIN_HASH'),
