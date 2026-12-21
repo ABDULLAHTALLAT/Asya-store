@@ -145,3 +145,4 @@ table { width: 100%; border-collapse: collapse; } td { padding: 8px; border-bott
 .drawer-only{display:none}
 .slider .slide{background-size:cover;background-repeat:no-repeat;background-position:center top}
 @media(max-width:760px){.nav{background:var(--burg);height:76px;padding-block:8px}.nav .brand img{display:block;height:56px;width:auto}.slider{margin-top:76px;height:calc(100svh - 76px)}}
+@media(max-width:760px){.nav nav{display:flex;position:fixed;top:0;bottom:0;right:0;left:auto;width:min(82vw,320px);height:100dvh;overflow-y:auto;background:var(--burg);padding:20px 24px;gap:4px;z-index:30;visibility:hidden;transform:translateX(100%);transition:transform .3s,visibility .3s}.nav nav.open{visibility:visible;transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}}
