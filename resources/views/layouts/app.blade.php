@@ -32,6 +32,8 @@
   <meta property="og:description" content="{{ $desc }}">
   <meta property="og:url" content="{{ url()->current() }}">
   <meta property="og:image" content="{{ $ogImage }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:locale" content="{{ $ar ? 'ar_AR' : 'en_US' }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ $title }}">
