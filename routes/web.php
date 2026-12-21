@@ -24,6 +24,11 @@ Route::middleware(SecurityHeaders::class)->group(function () {
         Route::get('/about', [PageController::class, 'about'])->name('about');
         Route::get('/shop', [PageController::class, 'shop'])->name('shop');
         Route::get('/product/{product}', [PageController::class, 'show'])->name('product');
+        Route::post('/product/{product}/review', function (\Illuminate\Http\Request $request, \App\Models\Product $product) {
+            $product->reviews()->create($request->validate(['name' => 'required|string|max:60', 'stars' => 'required|integer|between:1,5', 'comment' => 'nullable|string|max:500']));
+
+            return back()->with('ok', app()->getLocale() === 'ar' ? 'شكرا، تقييمك هيظهر بعد المراجعة' : 'Thanks, your review will appear after approval');
+        })->middleware('throttle:3,1')->name('review');
         Route::get('/order/{product}', [OrderController::class, 'store'])->middleware('throttle:20,1')->name('order');
         Route::get('/contact', [PageController::class, 'contact'])->name('contact');
     });
