@@ -123,6 +123,7 @@ class DashboardController extends Controller
             'sizes' => 'nullable|string|max:120',
             'colors' => 'nullable|string|max:120',
             'stock' => 'nullable|integer|min:0',
+            'old_price' => 'nullable|numeric|gt:price|max:1000000',
             'images' => 'nullable|array|max:6',
             'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
