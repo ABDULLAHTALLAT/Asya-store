@@ -132,3 +132,5 @@ table { width: 100%; border-collapse: collapse; } td { padding: 8px; border-bott
 .dash-card img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .dash-card form{display:grid;gap:.5rem;padding:.75rem}
 .dash-card input:not([type=checkbox]){width:100%;padding:.5rem}
+.faq details{border-bottom:1px solid #7a112833;padding:1rem 0}
+.faq summary{cursor:pointer;font-weight:700}
