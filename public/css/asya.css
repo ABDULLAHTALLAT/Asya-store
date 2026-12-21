@@ -127,3 +127,8 @@ table { width: 100%; border-collapse: collapse; } td { padding: 8px; border-bott
 /* Dashboard */
 .dash-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:#7a1128;color:#f7efe2;padding:1.5rem;border-radius:999px 999px 16px 16px}
 .dash-head h2{color:inherit;margin:0 auto}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.dash-card{border:1px solid #7a112833;border-radius:120px 120px 12px 12px;overflow:hidden;background:#fff;color:#2b1a1d;text-align:center}
+.dash-card img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.dash-card form{display:grid;gap:.5rem;padding:.75rem}
+.dash-card input:not([type=checkbox]){width:100%;padding:.5rem}
