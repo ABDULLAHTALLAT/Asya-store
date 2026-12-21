@@ -8,7 +8,7 @@
     <summary>@if($p->imageUrl())<img src="{{ $p->imageUrl() }}" alt="">@endif {{ $p->name_ar }}، {{ number_format($p->price) }} ج.م</summary>
     <form class="fields" method="POST" action="{{ route('admin.update', $p) }}" enctype="multipart/form-data">@csrf @method('PUT') @include('admin.fields')</form>
     @foreach($p->images as $image)
-      <form class="row" method="POST" action="{{ route('admin.images.destroy', $image) }}">@csrf @method('DELETE')<img src="/storage/{{ $image->path }}" alt=""><button>حذف الصورة</button></form>
+      <form class="row" method="POST" action="{{ route('admin.images.destroy', $image) }}">@csrf @method('DELETE')<img src="{{ $image->url() }}" alt=""><button>حذف الصورة</button></form>
     @endforeach
     @foreach($p->reviews as $r)
       <div class="row"><span>{{ $r->name }} {{ str_repeat('★', $r->stars) }} {{ $r->comment }}</span>
