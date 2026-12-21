@@ -14,8 +14,17 @@ class DemoReviewSeeder extends Seeder
             return;
         }
 
+        // تقييمات للمعاينة فقط، ومكتوب عليها "تجريبي" عشان متتحسبش آراء عملاء
+        $samples = [[5, 'الخامة ناعمة والمقاس مظبوط.'], [4, 'اللون حلو جدا، والتوصيل اتأخر يوم.'], [5, 'مريح في الصلاة والطرحة ساترة.']];
+
         foreach (Product::all() as $product) {
-            $product->reviews()->create(['name' => 'تقييم تجريبي', 'stars' => 5, 'comment' => 'نص تجريبي لمعاينة التصميم.', 'approved' => true]);
+            foreach ($samples as $i => [$stars, $comment]) {
+                // firstOrCreate بتمنع التكرار لو الأمر اتشغل تاني
+                $product->reviews()->firstOrCreate(
+                    ['name' => 'تقييم تجريبي '.($i + 1)],
+                    ['stars' => $stars, 'comment' => $comment, 'approved' => true]
+                );
+            }
         }
     }
 }
