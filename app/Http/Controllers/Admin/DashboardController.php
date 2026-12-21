@@ -3,7 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Order;
 use App\Models\Product;
+use App\Models\ProductImage;
+use App\Models\Review;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -39,68 +42,101 @@ class DashboardController extends Controller
         return redirect('/ar');
     }
 
-    // Dashboard: counts + product list.
     public function index()
     {
+        $days = collect(range(6, 0))->mapWithKeys(fn ($i) => [today()->subDays($i)->format('m/d') => Order::whereDate('created_at', today()->subDays($i))->count()]);
+
         return view('admin.dashboard', [
-            'orders' => \App\Models\Order::latest()->limit(50)->get(),
             'stats' => [
-                'كل الأوردرات' => \App\Models\Order::count(),
-                'أوردرات النهارده' => \App\Models\Order::whereDate('created_at', today())->count(),
-                'مستنية تأكيد' => \App\Models\Order::where('status', 'new')->count(),
-                'مبيعات مؤكدة (ج.م)' => number_format(\App\Models\Order::where('status', 'confirmed')->sum('price')),
+                'كل الأوردرات' => Order::count(),
+                'أوردرات النهارده' => Order::whereDate('created_at', today())->count(),
+                'مبيعات مؤكدة (ج.م)' => number_format(Order::where('status', 'confirmed')->sum('price')),
+                'المنتجات' => Product::count(),
             ],
-            'total' => Product::count(),
-            'best' => Product::where('is_best_seller', true)->count(),
-            'products' => Product::latest()->when(request('q'), fn ($query, $q) => $query->where('name_ar', 'like', "%{$q}%"))->get(),
+            'days' => $days,
+            'top' => Order::selectRaw('product_name, count(*) as total')->groupBy('product_name')->orderByDesc('total')->limit(5)->pluck('total', 'product_name'),
+            'statuses' => collect(Order::STATUSES)->mapWithKeys(fn ($label, $key) => [$label => Order::where('status', $key)->count()]),
         ]);
     }
 
-    // Edit an existing product.
-    public function update(Request $request, Product $product)
+    public function products()
     {
-        $data = $request->validate([
-            'name_ar' => 'required|string|max:120',
-            'price' => 'required|numeric|min:0|max:1000000',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-        ]);
-
-        if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('products', 'public');
-        }
-
-        $product->update($data + ['is_best_seller' => $request->boolean('is_best_seller')]);
-
-        return back()->with('ok', 'تم حفظ التعديل');
+        return view('admin.products', ['products' => Product::with('images', 'reviews')->latest()->get()]);
     }
 
-    // Add a product with validated input and image upload.
+    public function orders()
+    {
+        return view('admin.orders', ['orders' => Order::latest()->paginate(30)]);
+    }
+
     public function store(Request $request)
     {
-        $data = $request->validate([
-            'name_ar' => 'required|string|max:120',
-            'name_en' => 'nullable|string|max:120',
-            'price' => 'required|numeric|min:0|max:1000000',
-            'description_ar' => 'nullable|string|max:1000',
-            'description_en' => 'nullable|string|max:1000',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048', // 2 MB, real images only
-        ]);
-
-        if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('products', 'public');
-        }
-
-        $data['is_best_seller'] = $request->boolean('is_best_seller');
-        Product::create($data);
+        $this->save($request, new Product);
 
         return back()->with('ok', 'تمت إضافة المنتج');
     }
 
-    // Delete a product.
+    public function update(Request $request, Product $product)
+    {
+        $this->save($request, $product);
+
+        return back()->with('ok', 'تم حفظ التعديل');
+    }
+
     public function destroy(Product $product)
     {
         $product->delete();
 
         return back()->with('ok', 'تم حذف المنتج');
+    }
+
+    public function destroyImage(ProductImage $image)
+    {
+        $image->delete();
+
+        return back()->with('ok', 'تم حذف الصورة');
+    }
+
+    public function approveReview(Review $review)
+    {
+        $review->update(['approved' => true]);
+
+        return back()->with('ok', 'تم نشر التقييم');
+    }
+
+    public function destroyReview(Review $review)
+    {
+        $review->delete();
+
+        return back()->with('ok', 'تم حذف التقييم');
+    }
+
+    private function save(Request $request, Product $product): void
+    {
+        $data = $request->validate([
+            'name_ar' => 'required|string|max:120',
+            'name_en' => 'nullable|string|max:120',
+            'price' => 'required|numeric|min:0|max:1000000',
+            'description_ar' => 'nullable|string|max:2000',
+            'description_en' => 'nullable|string|max:2000',
+            'fabric' => 'nullable|string|max:120',
+            'sizes' => 'nullable|string|max:120',
+            'colors' => 'nullable|string|max:120',
+            'stock' => 'nullable|integer|min:0',
+            'images' => 'nullable|array|max:6',
+            'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
+        ]);
+        unset($data['images']);
+        $product->fill($data + ['is_best_seller' => $request->boolean('is_best_seller')])->save();
+
+        foreach ($request->file('images', []) as $file) {
+            $path = $file->store('products', 'public');
+            // The first upload replaces an empty or logo placeholder.
+            if (! $product->image || $product->image === 'logo-beige.png') {
+                $product->update(['image' => $path]);
+            } else {
+                $product->images()->create(['path' => $path]);
+            }
+        }
     }
 }
