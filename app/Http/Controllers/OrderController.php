@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Order;
+use App\Models\Product;
+use Illuminate\Http\Request;
+
+class OrderController extends Controller
+{
+    // Record the order request, then open WhatsApp.
+    public function store(Request $request, Product $product)
+    {
+        if (! preg_match('/bot|crawl|spider|facebookexternalhit|whatsapp\//i', (string) $request->userAgent())) {
+            Order::create(['product_id' => $product->id, 'product_name' => $product->name_ar, 'price' => $product->price]);
+        }
+
+        return redirect()->away($product->whatsappUrl());
+    }
+
+    public function update(Request $request, Order $order)
+    {
+        $order->update($request->validate(['status' => 'required|in:new,confirmed,cancelled']));
+
+        return back()->with('ok', 'تم تحديث الأوردر');
+    }
+}
