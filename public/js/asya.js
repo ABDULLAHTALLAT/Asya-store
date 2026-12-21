@@ -24,3 +24,8 @@ show(0);
 
 // Auto-advance every 6 seconds
 setInterval(() => show(cur + 1), 6000);
+
+// Close the drawer with its button or the Escape key
+function closeMenu() { document.getElementById('menu').classList.remove('open'); document.getElementById('burger').setAttribute('aria-expanded', 'false'); }
+document.getElementById('close').onclick = closeMenu;
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
