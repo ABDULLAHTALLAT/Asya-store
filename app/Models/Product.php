@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Product extends Model
 {
     // Only these columns may be mass-assigned.
-    protected $fillable = ['name_ar', 'name_en', 'description_ar', 'description_en', 'price', 'image', 'is_best_seller', 'fabric', 'sizes', 'colors', 'stock'];
+    protected $fillable = ['name_ar', 'name_en', 'description_ar', 'description_en', 'price', 'image', 'is_best_seller', 'fabric', 'sizes', 'colors', 'stock', 'old_price'];
 
     public function images()
     {
