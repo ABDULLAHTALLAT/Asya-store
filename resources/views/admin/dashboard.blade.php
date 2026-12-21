@@ -6,8 +6,24 @@
   <header class="dash-head"><h2>لوحة تحكم آسية</h2><a class="btn" href="/ar/shop" target="_blank">عرض المتجر</a></header>
   @if(session('ok'))<p class="ok">{{ session('ok') }}</p>@endif
 
-  {{-- Quick stats --}}
-  <div class="stats"><div><b>{{ $total }}</b> منتج</div><div><b>{{ $best }}</b> الأكثر مبيعاً</div></div>
+  <div class="dash-stats">
+    @foreach($stats as $label => $value)<div><b>{{ $value }}</b><span>{{ $label }}</span></div>@endforeach
+    <div><b>{{ $total }}</b><span>منتج</span></div>
+  </div>
+  <p><a class="btn" href="https://wa.me/{{ config('asya.whatsapp') }}" target="_blank" rel="noopener">واتساب المتجر</a></p>
+
+  <h3>آخر الأوردرات</h3>
+  <div class="dash-table"><table>
+    <tr><th>#</th><th>المنتج</th><th>السعر</th><th>التاريخ</th><th>الحالة</th></tr>
+    @forelse($orders as $o)
+      <tr><td>{{ $o->id }}</td><td>{{ $o->product_name }}</td><td>{{ number_format($o->price) }}</td><td>{{ $o->created_at->format('Y-m-d H:i') }}</td>
+        <td><form method="POST" action="{{ route('admin.orders.update', $o) }}">@csrf @method('PATCH')
+          <select name="status">@foreach(\App\Models\Order::STATUSES as $key => $text)<option value="{{ $key }}" @selected($o->status === $key)>{{ $text }}</option>@endforeach</select>
+          <button class="btn">حفظ</button></form></td></tr>
+    @empty
+      <tr><td colspan="5">لسه مفيش أوردرات.</td></tr>
+    @endforelse
+  </table></div>
 
   {{-- Add product form --}}
   <form method="POST" action="{{ route('admin.store') }}" enctype="multipart/form-data" class="form">
