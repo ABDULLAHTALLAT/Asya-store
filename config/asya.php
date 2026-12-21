@@ -5,6 +5,8 @@ return [
     // WhatsApp number in international format, digits only.
     'whatsapp' => env('ASYA_WHATSAPP', '201126721268'),
 
+    'social' => ['https://www.instagram.com/asya49357', 'https://www.facebook.com/aasyastore'],
+
     // Bcrypt hash of the dashboard password.
     'admin_password_hash' => env('ASYA_ADMIN_HASH'),
 
