@@ -5,5 +5,5 @@
   </a>
   <h3><a href="{{ l('/product/'.$p->id) }}">{{ $p->title() }}</a></h3>
   <p class="price">{{ number_format($p->price) }} {{ __('currency') }}</p>
-  <a class="btn" href="{{ $p->whatsappUrl() }}" target="_blank" rel="noopener">{{ __('order') }}</a>
+  <a class="btn" href="{{ l('/order/'.$p->id) }}" rel="nofollow" target="_blank" rel="noopener">{{ __('order') }}</a>
 </article>
