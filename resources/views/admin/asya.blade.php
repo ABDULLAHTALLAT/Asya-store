@@ -1,4 +1,3 @@
-@verbatim
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -534,7 +533,7 @@
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-brand-muted mb-1.5">رقم التواصل (واتساب)</label>
-                  <input type="text" value="@endverbatim{{ config('asya.whatsapp') }}@verbatim" class="w-full px-4 py-2.5 rounded-xl bg-brand-bg/70 border border-brand-border text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-primary/25" />
+                  <input type="text" value="{{ config('asya.whatsapp') }}" class="w-full px-4 py-2.5 rounded-xl bg-brand-bg/70 border border-brand-border text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-primary/25" />
                 </div>
               </div>
               <div>
@@ -753,9 +752,9 @@
   </div>
 
   <!-- ==================== SCRIPTS ==================== -->
-@endverbatim
+
   <script>const ASYA = {{ Illuminate\Support\Js::from($data + ['csrf' => csrf_token()]) }};</script>
-@verbatim
+
   <script>
     Chart.defaults.font.family = "'Cairo', sans-serif";
     Chart.defaults.color = '#7A6E6B';
@@ -1326,4 +1325,4 @@
     });
   </script>
 </body>
-</html>@endverbatim
+</html>
