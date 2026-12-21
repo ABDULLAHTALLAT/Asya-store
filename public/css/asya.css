@@ -123,3 +123,7 @@ table { width: 100%; border-collapse: collapse; } td { padding: 8px; border-bott
 .nav { transition: background .3s; }
 .nav.solid { background: var(--burg); }
 .slide { background-position: center top; }
+
+/* Dashboard */
+.dash-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:#7a1128;color:#f7efe2;padding:1.5rem;border-radius:999px 999px 16px 16px}
+.dash-head h2{color:inherit;margin:0 auto}
