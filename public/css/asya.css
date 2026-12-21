@@ -156,3 +156,30 @@ table { width: 100%; border-collapse: collapse; } td { padding: 8px; border-bott
 .p-tabs{display:flex;flex-wrap:wrap;justify-content:center;column-gap:40px}.p-tabs>input{position:absolute;opacity:0}.p-tabs>label{cursor:pointer;font-size:1.3rem;padding:12px 0;opacity:.5}.p-tabs>input:checked+label{opacity:1;border-bottom:2px solid var(--burg)}.p-tabs>input:focus-visible+label{outline:2px solid}.pane{display:none;order:9;width:100%;padding:40px max(5vw,calc(50% - 460px));background:#f7efe266}#t1:checked~.pane:nth-of-type(1),#t2:checked~.pane:nth-of-type(2),#t3:checked~.pane:nth-of-type(3){display:block}
 #box{border:0;padding:44px 8px;background:#000;max-width:96vw}#box img{display:block;max-height:80vh;max-width:100%;margin:auto}#box button{position:absolute;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer}#box [data-go=close]{top:0;right:8px}#box [data-go="-1"]{bottom:0;right:30%}#box [data-go="1"]{bottom:0;left:30%}
 @media(max-width:760px){.p-top{grid-template-columns:1fr}.p-banner{padding-top:96px}.p-thumbs{width:56px}.p-tabs{column-gap:18px}.p-tabs>label{font-size:1rem}}
+
+/* ===== صفحة المنتج ===== */
+/* البانر العلوي بدواير هادية */
+.p-banner{background:radial-gradient(circle at 0 0,#83081918 0 22%,transparent 23%),radial-gradient(circle at 100% 100%,#83081914 0 18%,transparent 19%),#f7efe2}
+.p-top{max-width:1100px;margin:auto;padding-block:90px}
+.p-main img{aspect-ratio:1}
+.p-name{font-size:2rem;margin-top:0;text-align:start}
+/* الكمية + زر الطلب */
+.p-qty{display:flex;align-items:center;border:1px solid #83081933}
+.p-qty button{background:none;border:0;padding:0 12px;cursor:pointer;font-size:1.2rem}
+.p-buy .p-qty input{width:44px;border:0;background:none;appearance:textfield}
+.p-wide{display:block;text-align:center;background:#111;color:#fff;padding:14px;border-radius:4px}
+.p-cat{opacity:.7;margin-top:32px}
+.p-share{display:flex;gap:10px}
+.p-share a{display:grid;place-items:center;width:38px;height:38px;border:1px solid #83081933;border-radius:50%}
+/* سلايدر المنتجات المشابهة */
+.p-slider{display:flex;align-items:center;gap:8px;direction:ltr}
+.p-slider>button{background:none;border:0;font-size:1.6rem;cursor:pointer}
+.p-track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;flex:1;padding:8px}
+.p-track .card{flex:0 0 min(250px,75%);scroll-snap-align:start;text-align:start}
+.card .thumb{position:relative;display:block}
+/* شريط الصور داخل الجاليري */
+.box-strip{display:flex;gap:8px;justify-content:safe center;overflow-x:auto;margin-top:48px}
+#box .box-strip img{width:64px;height:64px;object-fit:cover;opacity:.5;cursor:pointer;margin:0}
+#box .box-strip img.on{opacity:1;outline:2px solid #fff}
+#box [data-go="-1"],#box [data-go="1"]{bottom:auto;top:40%}
+#box [data-go="-1"]{right:auto;left:8px}#box [data-go="1"]{left:auto;right:8px}

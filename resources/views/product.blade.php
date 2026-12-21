@@ -27,8 +27,17 @@
   <div>
     <h2 class="p-name">{{ $product->title() }}</h2>
     <p class="p-price">@if($product->old_price > $product->price)<del>{{ number_format($product->old_price) }} {{ __('currency') }}</del>@endif <b>{{ number_format($product->price) }} {{ __('currency') }}</b></p>
-    <form class="p-buy" action="{{ l('/order/'.$product->id) }}" target="_blank"><input type="number" name="qty" value="1" min="1" max="10" aria-label="qty"><button class="btn">{{ __('order') }}</button></form>
-    <p class="p-share">{{ $ar ? 'شاركي:' : 'Share:' }} <a href="https://wa.me/?text={{ urlencode(url()->current()) }}" target="_blank" rel="noopener">WhatsApp</a> <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url()->current()) }}" target="_blank" rel="noopener">Facebook</a></p>
+    {{-- عداد الكمية وزر الطلب جنب بعض --}}
+    <form class="p-buy" action="{{ l('/order/'.$product->id) }}" target="_blank">
+      <div class="p-qty"><button type="button" data-step="-1" aria-label="-">−</button><input type="number" name="qty" value="1" min="1" max="10" aria-label="qty"><button type="button" data-step="1" aria-label="+">+</button></div>
+      <button class="btn">{{ __('order') }}</button>
+    </form>
+    {{-- زر عريض للاستفسار على واتساب --}}
+    <a class="p-wide" href="{{ $product->whatsappUrl() }}" target="_blank" rel="noopener">{{ $ar ? 'اسألي عن المنتج على واتساب' : 'Ask about it on WhatsApp' }}</a>
+    <p class="p-cat">{{ $ar ? 'القسم: إسدالات' : 'Category: Isdals' }}</p>
+    {{-- أيقونات المشاركة الدائرية --}}
+    @php($u = urlencode(url()->current()))
+    <p class="p-share">@foreach(['f' => "https://www.facebook.com/sharer/sharer.php?u=$u", '𝕏' => "https://twitter.com/intent/tweet?url=$u", 'in' => "https://www.linkedin.com/sharing/share-offsite/?url=$u", '➤' => "https://t.me/share/url?url=$u", '✆' => "https://wa.me/?text=$u"] as $icon => $href)<a href="{{ $href }}" target="_blank" rel="noopener">{{ $icon }}</a>@endforeach</p>
   </div>
 </section>
 <section class="p-tabs">
@@ -39,7 +48,7 @@
   <div class="pane"><table class="specs-table">@foreach([($ar ? 'الخامة' : 'Fabric') => $product->fabric, ($ar ? 'المقاسات' : 'Sizes') => $product->sizes, ($ar ? 'الألوان' : 'Colors') => $product->colors] as $label => $value)@if($value)<tr><th>{{ $label }}</th><td>{{ $value }}</td></tr>@endif @endforeach</table></div>
   <div class="pane">@include('partials_details')</div>
 </section>
-@if($related->count())<section class="block"><h2>{{ $ar ? 'منتجات مشابهة' : 'Related products' }}</h2><div class="grid">@foreach($related as $p) @include('partials_card') @endforeach</div></section>@endif
-<dialog id="box"><button type="button" data-go="close">✕</button><img alt=""><button type="button" data-go="-1">‹</button><button type="button" data-go="1">›</button></dialog>
-<script src="{{ asset('js/product.js') }}" defer></script>
+@if($related->count())<section class="block"><h2>{{ $ar ? 'منتجات مشابهة' : 'Related products' }}</h2><div class="p-slider"><button type="button" data-slide="-1" aria-label="prev">←</button><div class="p-track" dir="ltr">@foreach($related as $p) @include('partials_card') @endforeach</div><button type="button" data-slide="1" aria-label="next">→</button></div></section>@endif
+<dialog id="box"><button type="button" data-go="close">✕</button><img alt=""><button type="button" data-go="-1">‹</button><button type="button" data-go="1">›</button><div class="box-strip">@foreach($photos as $url)<img src="{{ $url }}" alt="">@endforeach</div></dialog>
+<script src="{{ asset('js/product.js') }}?v=2" defer></script>
 @endsection
