@@ -20,10 +20,8 @@ class DashboardController extends Controller
     {
         $credentials = $request->validate(['username' => 'required|string', 'password' => 'required|string']);
 
-        $hash = config('asya.admin_password_hash');
-
-        if (! $hash || ! Hash::check($request->password, $hash)) {
-            return back()->withErrors(['password' => 'كلمة المرور غير صحيحة']);
+        if (! Auth::validate($credentials)) {
+            return back()->withErrors(['password' => 'اسم المستخدم أو كلمة المرور غير صحيحة']);
         }
 
         $request->session()->regenerate(); // prevents session fixation
