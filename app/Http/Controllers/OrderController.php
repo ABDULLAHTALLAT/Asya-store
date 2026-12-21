@@ -14,7 +14,7 @@ class OrderController extends Controller
         $qty = max(1, min(10, $request->integer('qty', 1)));
 
         if (! preg_match('/bot|crawl|spider|facebookexternalhit|whatsapp\//i', (string) $request->userAgent())) {
-            Order::create(['product_id' => $product->id, 'product_name' => $product->name_ar, 'price' => $product->price]);
+            Order::create(['product_id' => $product->id, 'product_name' => $product->name_ar, 'price' => $product->price * $qty, 'quantity' => $qty]);
         }
 
         return redirect()->away($product->whatsappUrl());
