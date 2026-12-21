@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class SecurityTest extends TestCase
@@ -20,15 +19,15 @@ class SecurityTest extends TestCase
     // A wrong password must be rejected.
     public function test_wrong_password_is_rejected(): void
     {
-        config(['asya.admin_password_hash' => Hash::make('secret')]);
-        $this->post('/admin/login', ['password' => 'nope'])->assertSessionHasErrors('password');
+        \App\Models\User::factory()->create(['username' => 'assya', 'password' => 'secret']);
+        $this->post('/admin/login', ['username' => 'assya', 'password' => 'nope'])->assertSessionHasErrors('password');
     }
 
     // A correct password opens the dashboard.
     public function test_correct_password_logs_in(): void
     {
-        config(['asya.admin_password_hash' => Hash::make('secret')]);
-        $this->post('/admin/login', ['password' => 'secret'])->assertRedirect('/admin');
+        \App\Models\User::factory()->create(['username' => 'assya', 'password' => 'secret']);
+        $this->post('/admin/login', ['username' => 'assya', 'password' => 'secret'])->assertRedirect('/admin');
     }
 
     // Product names with script tags must be escaped on output.
