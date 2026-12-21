@@ -7,7 +7,17 @@ use Illuminate\Database\Eloquent\Model;
 class Product extends Model
 {
     // Only these columns may be mass-assigned.
-    protected $fillable = ['name_ar', 'name_en', 'description_ar', 'description_en', 'price', 'image', 'is_best_seller'];
+    protected $fillable = ['name_ar', 'name_en', 'description_ar', 'description_en', 'price', 'image', 'is_best_seller', 'fabric', 'sizes', 'colors', 'stock'];
+
+    public function images()
+    {
+        return $this->hasMany(ProductImage::class);
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class)->latest();
+    }
 
     // Cast DB values to proper PHP types.
     protected $casts = ['price' => 'decimal:2', 'is_best_seller' => 'boolean'];
