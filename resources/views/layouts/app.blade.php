@@ -81,6 +81,7 @@
       @if($public)
         <a class="lang" href="{{ switch_url($ar ? 'en' : 'ar') }}" hreflang="{{ $ar ? 'en' : 'ar' }}">{{ __('lang_other') }}</a>
       @endif
+      <p class="drawer-only menu-about">{{ $ar ? 'آسية ستور: إسدالات صلاة حريمي بخامات قطنية وتصميمات مريحة، مع توصيل لجميع محافظات مصر.' : 'Asya Store: women’s prayer dresses in cotton fabrics and comfortable cuts, delivered across Egypt.' }}</p>
     </nav>
   </header>
 
