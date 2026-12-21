@@ -52,7 +52,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ asset('css/asya.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/asya.css') }}?v=2">
 
   {{-- Structured data: brand + website --}}
   <script type="application/ld+json">{!! json_encode([
@@ -103,6 +103,6 @@
   {{-- Floating WhatsApp button --}}
   <a class="wa-float" href="https://wa.me/{{ config('asya.whatsapp') }}" target="_blank" rel="noopener" aria-label="WhatsApp">{{ __('whatsapp') }}</a>
 
-  <script src="{{ asset('js/asya.js') }}" defer></script>
+  <script src="{{ asset('js/asya.js') }}?v=2" defer></script>
 </body>
 </html>
