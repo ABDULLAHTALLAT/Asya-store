@@ -24,6 +24,7 @@ Route::middleware(SecurityHeaders::class)->group(function () {
         Route::get('/about', [PageController::class, 'about'])->name('about');
         Route::get('/shop', [PageController::class, 'shop'])->name('shop');
         Route::get('/product/{product}', [PageController::class, 'show'])->name('product');
+        Route::get('/order/{product}', [OrderController::class, 'store'])->middleware('throttle:20,1')->name('order');
         Route::get('/contact', [PageController::class, 'contact'])->name('contact');
     });
 
