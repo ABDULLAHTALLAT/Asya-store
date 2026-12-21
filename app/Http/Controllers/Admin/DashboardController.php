@@ -54,6 +54,14 @@ class DashboardController extends Controller
                 'المنتجات' => Product::count(),
             ],
             'days' => $days,
+            'more' => [
+                'أوردرات الشهر' => Order::where('created_at', '>=', today()->startOfMonth())->count(),
+                'أوردرات مؤكدة' => Order::where('status', 'confirmed')->count(),
+                'أوردرات ملغية' => Order::where('status', 'cancelled')->count(),
+                'تقييمات مستنية' => \App\Models\Review::where('approved', false)->count(),
+            ],
+            'latest' => Order::latest()->limit(8)->get(),
+            'low' => Product::whereNotNull('stock')->where('stock', '<=', 3)->get(),
             'top' => Order::selectRaw('product_name, count(*) as total')->groupBy('product_name')->orderByDesc('total')->limit(5)->pluck('total', 'product_name'),
             'statuses' => collect(Order::STATUSES)->mapWithKeys(fn ($label, $key) => [$label => Order::where('status', $key)->count()]),
         ]);
