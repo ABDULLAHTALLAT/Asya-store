@@ -51,6 +51,24 @@ class DashboardController extends Controller
         ]);
     }
 
+    // Edit an existing product.
+    public function update(Request $request, Product $product)
+    {
+        $data = $request->validate([
+            'name_ar' => 'required|string|max:120',
+            'price' => 'required|numeric|min:0|max:1000000',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ]);
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('products', 'public');
+        }
+
+        $product->update($data + ['is_best_seller' => $request->boolean('is_best_seller')]);
+
+        return back()->with('ok', 'تم حفظ التعديل');
+    }
+
     // Add a product with validated input and image upload.
     public function store(Request $request)
     {
