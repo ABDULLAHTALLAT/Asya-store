@@ -22,7 +22,7 @@ class OrderController extends Controller
 
     public function update(Request $request, Order $order)
     {
-        $order->update($request->validate(['status' => 'required|in:new,confirmed,cancelled']));
+        $order->update($request->validate(['status' => 'required|in:new,processing,shipped,delivered,cancelled']));
 
         return back()->with('ok', 'تم تحديث الأوردر');
     }

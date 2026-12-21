@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AsyaController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
@@ -39,7 +40,14 @@ Route::middleware(SecurityHeaders::class)->group(function () {
 
     // Protected dashboard.
     Route::middleware(AdminOnly::class)->prefix('admin')->name('admin.')->group(function () {
-        Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/', [AsyaController::class, 'index'])->name('dashboard');
+        Route::post('/asya/products', [AsyaController::class, 'product']);
+        Route::put('/asya/products/{product}', [AsyaController::class, 'product']);
+        Route::delete('/asya/products/{product}', [AsyaController::class, 'deleteProduct']);
+        Route::post('/asya/customers', [AsyaController::class, 'customer']);
+        Route::put('/asya/customers/{customer}', [AsyaController::class, 'customer']);
+        Route::delete('/asya/customers/{customer}', [AsyaController::class, 'deleteCustomer']);
+        Route::patch('/asya/orders/{order}', [AsyaController::class, 'status']);
         Route::get('/products', [DashboardController::class, 'products'])->name('products');
         Route::get('/export', [DashboardController::class, 'export'])->name('export');
         Route::get('/orders', [DashboardController::class, 'orders'])->name('orders');
