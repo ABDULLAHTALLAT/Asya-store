@@ -54,6 +54,7 @@ class DashboardController extends Controller
                 'المنتجات' => Product::count(),
             ],
             'days' => $days,
+            'sales' => collect(range(29, 0))->map(fn ($i) => (float) Order::where('status', 'confirmed')->whereDate('created_at', today()->subDays($i))->sum('price')),
             'more' => [
                 'أوردرات الشهر' => Order::where('created_at', '>=', today()->startOfMonth())->count(),
                 'أوردرات مؤكدة' => Order::where('status', 'confirmed')->count(),
