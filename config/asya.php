@@ -8,7 +8,8 @@ return [
     'social' => ['https://www.instagram.com/asya49357', 'https://www.facebook.com/aasyastore'],
 
     // Bcrypt hash of the dashboard password.
-    'admin_password_hash' => env('ASYA_ADMIN_HASH'),
+    'admin_username' => env('ASYA_ADMIN_USERNAME', 'assya'),
+    'admin_password' => env('ASYA_ADMIN_PASSWORD'),
 
     // Hero slides (text lives in lang/*.json under s1..s4 and s1t..s4t).
     'slides' => ['slide1.jpg', 'slide2.jpg', 'slide3.jpg', 'slide4.jpg'],
