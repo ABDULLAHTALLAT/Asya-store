@@ -12,17 +12,20 @@
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
 @endpush
 @section('content')
-{{-- Product page; Blade escapes all output (XSS safe) --}}
-<section class="block pad-top split">
-  <div class="thumb big">@if($product->imageUrl())<img src="{{ $product->imageUrl() }}" alt="{{ $product->title() }}" width="600" height="800" fetchpriority="high">@endif</div>
-  <div>
-    <h1 class="ptitle">{{ $product->title() }}</h1>
-    <p class="price big-price">{{ number_format($product->price) }} {{ __('currency') }}</p>
-    <p>{{ $product->about() }}</p>
-    <p><a class="btn" href="{{ l('/order/'.$product->id) }}" rel="nofollow" target="_blank" rel="noopener">{{ __('order') }}</a>
-       <a class="btn ghost" href="{{ l('/shop') }}">{{ __('back') }}</a></p>
+<section class="block pad-top product">
+  <h1 class="ptitle">{{ $product->title() }}</h1>
+  <div class="shots">
+    @if($product->imageUrl())<img src="{{ $product->imageUrl() }}" alt="{{ $product->title() }}" fetchpriority="high">@endif
+    @foreach($product->images as $image)<img src="{{ asset('storage/'.$image->path) }}" alt="{{ $product->title() }}" loading="lazy">@endforeach
+  </div>
+  <p class="price big-price">{{ number_format($product->price) }} {{ __('currency') }}
+    @if($product->old_price > $product->price)<del>{{ number_format($product->old_price) }} {{ __('currency') }}</del>@endif</p>
+  <div class="actions">
+    <a class="btn" href="{{ l('/order/'.$product->id) }}" rel="nofollow noopener" target="_blank">{{ __('order') }}</a>
+    <a class="btn ghost" href="{{ l('/shop') }}">{{ __('back') }}</a>
   </div>
 </section>
+@include('partials_details')
 
 {{-- Related products --}}
 @if($related->count())
@@ -31,5 +34,4 @@
   <div class="grid">@foreach($related as $p) @include('partials_card') @endforeach</div>
 </section>
 @endif
-@include('partials_details')
 @endsection
