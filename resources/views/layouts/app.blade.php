@@ -59,7 +59,7 @@
     '@context' => 'https://schema.org', '@type' => 'Organization', 'name' => 'Asya', 'alternateName' => 'آسية',
     'url' => url('/'), 'logo' => asset('images/icon-512.png'),
     'description' => __('meta_home'),
-    'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'customer service', 'telephone' => '+'.config('asya.whatsapp'), 'availableLanguage' => ['Arabic', 'English']],
+    'sameAs' => config('asya.social'), 'areaServed' => 'EG', 'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'customer service', 'telephone' => '+'.config('asya.whatsapp'), 'availableLanguage' => ['Arabic', 'English']],
   ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
   @stack('head')
 </head>
