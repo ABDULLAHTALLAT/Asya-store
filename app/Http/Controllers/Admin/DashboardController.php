@@ -61,7 +61,19 @@ class DashboardController extends Controller
                 'أوردرات ملغية' => Order::where('status', 'cancelled')->count(),
                 'تقييمات مستنية' => \App\Models\Review::where('approved', false)->count(),
             ],
-            'latest' => Order::latest()->limit(8)->get(),
+            // مبيعات آخر ١٢ شهر
+            'months' => collect(range(11, 0))->mapWithKeys(function ($i) {
+                $m = today()->startOfMonth()->subMonths($i);
+
+                return [$m->format('Y/m') => (float) Order::where('status', 'confirmed')->whereBetween('created_at', [$m, $m->copy()->endOfMonth()])->sum('price')];
+            }),
+            // متوسط قيمة الأوردر المؤكد
+            'average' => round((float) Order::where('status', 'confirmed')->avg('price')),
+            // تقييمات محتاجة مراجعة
+            'pending' => Review::where('approved', false)->latest()->limit(10)->get(),
+            // كل المنتجات مع متوسط تقييمها
+            'catalog' => Product::withCount('reviews')->withAvg('reviews', 'stars')->latest()->get(),
+            'latest' => Order::latest()->limit(20)->get(),
             'low' => Product::whereNotNull('stock')->where('stock', '<=', 3)->get(),
             'top' => Order::selectRaw('product_name, count(*) as total')->groupBy('product_name')->orderByDesc('total')->limit(5)->pluck('total', 'product_name'),
             'statuses' => collect(Order::STATUSES)->mapWithKeys(fn ($label, $key) => [$label => Order::where('status', $key)->count()]),

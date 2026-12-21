@@ -31,4 +31,21 @@
     @empty <p>مفيش منتجات ناقصة.</p>@endforelse
   </section>
 </div>
+{{-- المبيعات الشهرية ومتوسط الأوردر --}}
+<section class="box wide"><h2>مبيعات آخر ١٢ شهر، متوسط الأوردر {{ number_format($average) }} ج.م</h2>
+  @foreach($months as $label => $value)<div class="bar"><span>{{ $label }}</span><i><u style="width:{{ $value / max(1, $months->max()) * 100 }}%"></u></i><b>{{ number_format($value) }}</b></div>@endforeach
+</section>
+{{-- مراجعة التقييمات من نفس الصفحة --}}
+<section class="box wide"><h2>تقييمات مستنية المراجعة</h2>
+  @forelse($pending as $r)<div class="row"><span>{{ $r->name }} ({{ $r->stars }}★) {{ $r->comment }}</span>
+    <form method="POST" action="{{ route('admin.reviews.approve', $r) }}">@csrf @method('PATCH')<button>نشر</button></form>
+    <form method="POST" action="{{ route('admin.reviews.destroy', $r) }}">@csrf @method('DELETE')<button>حذف</button></form>
+  </div>@empty <p>مفيش تقييمات مستنية.</p>@endforelse
+</section>
+{{-- جدول كل المنتجات --}}
+<section class="box wide"><h2>كل المنتجات</h2>
+  <table><tr><th></th><th>المنتج</th><th>السعر</th><th>المخزون</th><th>التقييم</th></tr>
+  @foreach($catalog as $p)<tr><td>@if($p->imageUrl())<img src="{{ $p->imageUrl() }}" alt="">@endif</td><td>{{ $p->name_ar }}</td><td>{{ number_format($p->price) }}</td><td>{{ $p->stock ?? '-' }}</td><td>{{ $p->reviews_count ? number_format($p->reviews_avg_stars, 1).' ★ ('.$p->reviews_count.')' : '-' }}</td></tr>@endforeach
+  </table>
+</section>
 @endsection
