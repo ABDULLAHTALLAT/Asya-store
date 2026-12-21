@@ -45,6 +45,13 @@ class DashboardController extends Controller
     public function index()
     {
         return view('admin.dashboard', [
+            'orders' => \App\Models\Order::latest()->limit(50)->get(),
+            'stats' => [
+                'كل الأوردرات' => \App\Models\Order::count(),
+                'أوردرات النهارده' => \App\Models\Order::whereDate('created_at', today())->count(),
+                'مستنية تأكيد' => \App\Models\Order::where('status', 'new')->count(),
+                'مبيعات مؤكدة (ج.م)' => number_format(\App\Models\Order::where('status', 'confirmed')->sum('price')),
+            ],
             'total' => Product::count(),
             'best' => Product::where('is_best_seller', true)->count(),
             'products' => Product::latest()->when(request('q'), fn ($query, $q) => $query->where('name_ar', 'like', "%{$q}%"))->get(),
