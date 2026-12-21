@@ -36,7 +36,7 @@ a { color: inherit; text-decoration: none; }
 .dots { position: absolute; bottom: 24px; inset-inline: 0; display: flex; justify-content: center; gap: 10px; }
 .dots i { width: 10px; height: 10px; border-radius: 50%; background: #fff6; cursor: pointer; }
 .dots i.on { background: var(--beige); }
-@keyframes zoom { from { background-size: 100%; } to { background-size: 112%; } }
+@keyframes zoom { from { filter: brightness(.9); } to { filter: none; } }
 @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
 
 /* Sections */
