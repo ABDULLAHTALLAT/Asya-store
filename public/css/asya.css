@@ -134,3 +134,7 @@ table { width: 100%; border-collapse: collapse; } td { padding: 8px; border-bott
 .dash-card input:not([type=checkbox]){width:100%;padding:.5rem}
 .faq details{border-bottom:1px solid #7a112833;padding:1rem 0}
 .faq summary{cursor:pointer;font-weight:700}
+.dash-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:1rem 0}
+.dash-stats div{background:#fff;color:#7a1128;border-bottom:4px solid #7a1128;border-radius:12px;padding:1rem;text-align:center}
+.dash-stats b{display:block;font-size:2rem}
+.dash-table{overflow-x:auto;margin-bottom:2rem}
