@@ -144,3 +144,4 @@ table { width: 100%; border-collapse: collapse; } td { padding: 8px; border-bott
 
 .drawer-only{display:none}
 .slider .slide{background-size:cover;background-repeat:no-repeat;background-position:center top}
+@media(max-width:760px){.nav{background:var(--burg);height:76px;padding-block:8px}.nav .brand img{display:block;height:56px;width:auto}.slider{margin-top:76px;height:calc(100svh - 76px)}}
