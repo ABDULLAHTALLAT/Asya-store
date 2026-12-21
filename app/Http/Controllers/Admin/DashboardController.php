@@ -47,7 +47,7 @@ class DashboardController extends Controller
         return view('admin.dashboard', [
             'total' => Product::count(),
             'best' => Product::where('is_best_seller', true)->count(),
-            'products' => Product::latest()->get(),
+            'products' => Product::latest()->when(request('q'), fn ($query, $q) => $query->where('name_ar', 'like', "%{$q}%"))->get(),
         ]);
     }
 
