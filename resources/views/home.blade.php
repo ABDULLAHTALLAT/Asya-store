@@ -45,4 +45,5 @@
   </div>
   <p class="center"><a class="btn" href="{{ l('/shop') }}">{{ __('view_all') }}</a></p>
 </section>
+  @include('partials_faq')
 @endsection
