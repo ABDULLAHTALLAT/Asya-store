@@ -68,6 +68,19 @@ class DashboardController extends Controller
         ]);
     }
 
+    public function export()
+    {
+        return response()->streamDownload(function () {
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF");
+            fputcsv($out, ['id', 'product', 'quantity', 'total', 'status', 'date']);
+            foreach (Order::orderBy('id')->cursor() as $o) {
+                fputcsv($out, [$o->id, ltrim($o->product_name, '=+-@'), $o->quantity, $o->price, $o->status, $o->created_at]);
+            }
+            fclose($out);
+        }, 'asya-orders.csv');
+    }
+
     public function products()
     {
         return view('admin.products', ['products' => Product::with('images', 'reviews')->latest()->get()]);
