@@ -34,6 +34,7 @@ Route::middleware(SecurityHeaders::class)->group(function () {
     Route::middleware(AdminOnly::class)->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
         Route::post('/products', [DashboardController::class, 'store'])->name('store');
+        Route::put('/products/{product}', [DashboardController::class, 'update'])->name('update');
         Route::delete('/products/{product}', [DashboardController::class, 'destroy'])->name('destroy');
         Route::post('/logout', [DashboardController::class, 'logout'])->name('logout');
     });
