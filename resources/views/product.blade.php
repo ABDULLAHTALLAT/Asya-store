@@ -31,4 +31,5 @@
   <div class="grid">@foreach($related as $p) @include('partials_card') @endforeach</div>
 </section>
 @endif
+@include('partials_details')
 @endsection
