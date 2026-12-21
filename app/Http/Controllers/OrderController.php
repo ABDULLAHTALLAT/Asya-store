@@ -11,6 +11,8 @@ class OrderController extends Controller
     // Record the order request, then open WhatsApp.
     public function store(Request $request, Product $product)
     {
+        $qty = max(1, min(10, $request->integer('qty', 1)));
+
         if (! preg_match('/bot|crawl|spider|facebookexternalhit|whatsapp\//i', (string) $request->userAgent())) {
             Order::create(['product_id' => $product->id, 'product_name' => $product->name_ar, 'price' => $product->price]);
         }
