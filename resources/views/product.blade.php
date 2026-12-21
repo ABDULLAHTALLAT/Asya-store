@@ -19,7 +19,7 @@
     <h1 class="ptitle">{{ $product->title() }}</h1>
     <p class="price big-price">{{ number_format($product->price) }} {{ __('currency') }}</p>
     <p>{{ $product->about() }}</p>
-    <p><a class="btn" href="{{ $product->whatsappUrl() }}" target="_blank" rel="noopener">{{ __('order') }}</a>
+    <p><a class="btn" href="{{ l('/order/'.$product->id) }}" rel="nofollow" target="_blank" rel="noopener">{{ __('order') }}</a>
        <a class="btn ghost" href="{{ l('/shop') }}">{{ __('back') }}</a></p>
   </div>
 </section>
