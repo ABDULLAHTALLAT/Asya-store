@@ -17,7 +17,7 @@ class OrderController extends Controller
             Order::create(['product_id' => $product->id, 'product_name' => $product->name_ar, 'price' => $product->price * $qty, 'quantity' => $qty]);
         }
 
-        return redirect()->away($product->whatsappUrl());
+        return redirect()->away($product->whatsappUrl().rawurlencode(' × '.$qty));
     }
 
     public function update(Request $request, Order $order)
