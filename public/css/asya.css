@@ -141,3 +141,6 @@ table { width: 100%; border-collapse: collapse; } td { padding: 8px; border-bott
 .gallery-strip{display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory}.gallery-strip img{width:min(75vw,320px);aspect-ratio:3/4;object-fit:cover;scroll-snap-align:start;border-radius:160px 160px 12px 12px}
 .specs{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem}.stars{color:#a67c2e}
 @media(max-width:600px){.form input,.form select,.form textarea,.form button{width:100%;font-size:16px}}
+
+.drawer-only{display:none}
+.slider .slide{background-size:cover;background-repeat:no-repeat;background-position:center top}
