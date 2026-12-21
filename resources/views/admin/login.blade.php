@@ -7,6 +7,7 @@
   <h2>دخول الإدارة</h2>
   <form method="POST" action="{{ url('/admin/login') }}" class="form">
     @csrf
+    <input name="username" placeholder="اسم المستخدم" autocomplete="username" required>
     <input type="password" name="password" placeholder="كلمة المرور" required>
     @error('password')<p class="err">{{ $message }}</p>@enderror
     <button class="btn">دخول</button>
