@@ -15,6 +15,7 @@
   {{-- SEO: description, robots, canonical --}}
   <meta name="description" content="{{ $desc }}">
   <meta name="robots" content="@yield('robots', 'index,follow')">
+  <meta name="geo.region" content="EG">
   <link rel="canonical" href="{{ url()->current() }}">
   <meta name="theme-color" content="#830819">
 
