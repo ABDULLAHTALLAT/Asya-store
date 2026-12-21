@@ -18,7 +18,7 @@ class DashboardController extends Controller
     // Check the password against the stored hash.
     public function login(Request $request)
     {
-        $request->validate(['password' => 'required|string']);
+        $credentials = $request->validate(['username' => 'required|string', 'password' => 'required|string']);
 
         $hash = config('asya.admin_password_hash');
 
