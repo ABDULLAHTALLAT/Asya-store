@@ -5,7 +5,8 @@ composer install
 cp .env.example .env
 php artisan key:generate
 php artisan storage:link
-php artisan migrate:fresh --seed --seeder=ProductSeeder
+# create a MySQL database named asya, then set DB_* in .env
+php artisan migrate --seed --seeder=ProductSeeder
 php artisan serve
 ```
 Pages: /ar and /en -> home, about, shop, product/{id}, contact. Dashboard: /admin/login.
