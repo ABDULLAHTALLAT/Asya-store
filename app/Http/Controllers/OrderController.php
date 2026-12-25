@@ -22,7 +22,9 @@ class OrderController extends Controller
 
     public function update(Request $request, Order $order)
     {
-        $order->update($request->validate(['status' => 'required|in:new,confirmed,cancelled']));
+        $data = $request->validate(['status' => 'required|in:new,confirmed,cancelled']);
+        // Confirming freezes the cost and takes the pieces out of stock; cancelling puts them back.
+        \Illuminate\Support\Facades\DB::transaction(fn () => $order->changeStatus($data['status']));
 
         return back()->with('ok', 'تم تحديث الأوردر');
     }

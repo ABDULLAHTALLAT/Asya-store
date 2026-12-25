@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FinanceController;
+use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SeoController;
@@ -40,16 +42,39 @@ Route::middleware(SecurityHeaders::class)->group(function () {
     // Protected dashboard.
     Route::middleware(AdminOnly::class)->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-        Route::get('/products', [DashboardController::class, 'products'])->name('products');
         Route::get('/export', [DashboardController::class, 'export'])->name('export');
-        Route::get('/orders', [DashboardController::class, 'orders'])->name('orders');
-        Route::delete('/images/{image}', [DashboardController::class, 'destroyImage'])->name('images.destroy');
-        Route::patch('/reviews/{review}', [DashboardController::class, 'approveReview'])->name('reviews.approve');
-        Route::delete('/reviews/{review}', [DashboardController::class, 'destroyReview'])->name('reviews.destroy');
+        Route::post('/logout', [DashboardController::class, 'logout'])->name('logout');
+
+        // Products
+        Route::get('/products', [DashboardController::class, 'products'])->name('products');
+        Route::get('/products/new', [DashboardController::class, 'create'])->name('products.create');
+        Route::get('/products/{product}/edit', [DashboardController::class, 'edit'])->name('products.edit');
         Route::post('/products', [DashboardController::class, 'store'])->name('store');
-        Route::patch('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');
         Route::put('/products/{product}', [DashboardController::class, 'update'])->name('update');
         Route::delete('/products/{product}', [DashboardController::class, 'destroy'])->name('destroy');
-        Route::post('/logout', [DashboardController::class, 'logout'])->name('logout');
+        Route::delete('/images/{image}', [DashboardController::class, 'destroyImage'])->name('images.destroy');
+
+        // Orders and reviews
+        Route::get('/orders', [DashboardController::class, 'orders'])->name('orders');
+        Route::patch('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');
+        Route::get('/reviews', [DashboardController::class, 'reviews'])->name('reviews');
+        Route::patch('/reviews/{review}', [DashboardController::class, 'approveReview'])->name('reviews.approve');
+        Route::delete('/reviews/{review}', [DashboardController::class, 'destroyReview'])->name('reviews.destroy');
+
+        // Materials, stock and production
+        Route::get('/materials', [InventoryController::class, 'index'])->name('materials');
+        Route::post('/materials', [InventoryController::class, 'store'])->name('materials.store');
+        Route::put('/materials/{material}', [InventoryController::class, 'update'])->name('materials.update');
+        Route::delete('/materials/{material}', [InventoryController::class, 'destroy'])->name('materials.destroy');
+        Route::post('/materials/{material}/purchase', [InventoryController::class, 'purchase'])->name('materials.purchase');
+        Route::get('/production', [InventoryController::class, 'production'])->name('production');
+        Route::post('/production', [InventoryController::class, 'produce'])->name('production.store');
+
+        // Money
+        Route::get('/expenses', [FinanceController::class, 'expenses'])->name('expenses');
+        Route::post('/expenses', [FinanceController::class, 'storeExpense'])->name('expenses.store');
+        Route::delete('/expenses/{expense}', [FinanceController::class, 'destroyExpense'])->name('expenses.destroy');
+        Route::get('/report', [FinanceController::class, 'report'])->name('report');
+        Route::get('/calculator', [FinanceController::class, 'calculator'])->name('calculator');
     });
 });
