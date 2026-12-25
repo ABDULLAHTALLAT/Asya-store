@@ -19,7 +19,7 @@ class FinanceController extends Controller
     {
         $from = $this->date($request->query('from'), today()->startOfMonth());
         $to = $this->date($request->query('to'), today());
-        $rows = Expense::whereBetween('spent_on', [$from->toDateString(), $to->toDateString()])->orderByDesc('spent_on')->orderByDesc('id')->get();
+        $rows = Expense::betweenDates($from, $to)->orderByDesc('spent_on')->orderByDesc('id')->get();
 
         return view('admin.expenses', [
             'rows' => $rows, 'from' => $from, 'to' => $to, 'total' => $rows->sum('amount'),
@@ -63,7 +63,7 @@ class FinanceController extends Controller
         ])->sortByDesc('profit');
 
         $summary = Finance::period($from, $to);
-        $expenseRows = Expense::whereBetween('spent_on', [$from->toDateString(), $to->toDateString()])->get()->groupBy('category')->map->sum('amount')->sortDesc();
+        $expenseRows = Expense::betweenDates($from, $to)->get()->groupBy('category')->map->sum('amount')->sortDesc();
         $avgProfit = $summary['pieces'] ? $summary['gross'] / $summary['pieces'] : 0;
 
         return view('admin.report', [
@@ -79,7 +79,7 @@ class FinanceController extends Controller
     {
         return view('admin.calculator', [
             'materials' => Material::orderBy('type')->orderBy('name')->get(['id', 'name', 'type', 'unit', 'cost']),
-            'monthlyExpenses' => (float) Expense::whereBetween('spent_on', [today()->startOfMonth()->toDateString(), today()->toDateString()])->sum('amount'),
+            'monthlyExpenses' => (float) Expense::betweenDates(today()->startOfMonth(), today())->sum('amount'),
         ]);
     }
 

@@ -12,6 +12,12 @@ class Expense extends Model
 
     protected $casts = ['amount' => 'float', 'spent_on' => 'date'];
 
+    // Inclusive date range that also works when the date is stored with a time part.
+    public function scopeBetweenDates($q, $from, $to)
+    {
+        return $q->whereDate('spent_on', '>=', $from->toDateString())->whereDate('spent_on', '<=', $to->toDateString());
+    }
+
     public function categoryLabel(): string
     {
         return self::CATEGORIES[$this->category] ?? $this->category;

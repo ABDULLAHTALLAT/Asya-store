@@ -15,7 +15,7 @@ class Finance
         $orders = Order::where('status', 'confirmed')->whereBetween('created_at', [$from->copy()->startOfDay(), $to->copy()->endOfDay()]);
         $revenue = (float) (clone $orders)->sum('price');
         $cogs = (float) (clone $orders)->sum('cost');
-        $expenses = (float) Expense::whereBetween('spent_on', [$from->toDateString(), $to->toDateString()])->sum('amount');
+        $expenses = (float) Expense::betweenDates($from, $to)->sum('amount');
         $gross = $revenue - $cogs;
         $net = $gross - $expenses;
         $count = (clone $orders)->count();
