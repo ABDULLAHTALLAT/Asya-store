@@ -1,5 +1,5 @@
 <?php $__env->startSection('title', $product->title().' | Asya'); ?>
-<?php $__env->startSection('desc', \Illuminate\Support\Str::limit($product->about() ?: $product->title(), 155)); ?>
+<?php $__env->startSection('desc', \Illuminate\Support\Str::limit($product->title().' - '.($product->about() ?: __('meta_shop')), 155)); ?>
 <?php $__env->startSection('og_type', 'product'); ?>
 <?php if($product->imageUrl()): ?><?php $__env->startSection('og_image', $product->imageUrl()); ?><?php endif; ?>
 

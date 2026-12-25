@@ -78,7 +78,7 @@ class FinanceController extends Controller
     public function calculator()
     {
         return view('admin.calculator', [
-            'materials' => Material::orderBy('type')->orderBy('name')->get(['id', 'name', 'unit', 'cost']),
+            'materials' => Material::orderBy('type')->orderBy('name')->get(['id', 'name', 'type', 'unit', 'cost']),
             'monthlyExpenses' => (float) Expense::whereBetween('spent_on', [today()->startOfMonth()->toDateString(), today()->toDateString()])->sum('amount'),
         ]);
     }
