@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', $product->title().' | Asya')
-@section('desc', \Illuminate\Support\Str::limit($product->about() ?: $product->title(), 155))
+@section('desc', \Illuminate\Support\Str::limit($product->title().' - '.($product->about() ?: __('meta_shop')), 155))
 @section('og_type', 'product')
 @if($product->imageUrl())@section('og_image', $product->imageUrl())@endif
 {{-- Structured data so Google can show price and image --}}

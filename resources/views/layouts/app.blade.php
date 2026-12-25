@@ -1,8 +1,9 @@
 @php
   $ar = app()->getLocale() === 'ar';
   $public = in_array(request()->segment(1), ['ar', 'en']); // public (bilingual) page?
-  $title = trim($__env->yieldContent('title')) ?: __('t_home');
-  $desc = trim($__env->yieldContent('desc')) ?: __('meta_home');
+  // Inline @section values are already escaped once by Blade: decode so {{ }} escapes exactly once.
+  $title = html_entity_decode(trim($__env->yieldContent('title')), ENT_QUOTES) ?: __('t_home');
+  $desc = html_entity_decode(trim($__env->yieldContent('desc')), ENT_QUOTES) ?: __('meta_home');
   $ogImage = trim($__env->yieldContent('og_image')) ?: asset('images/og-image.jpg');
 @endphp
 <!DOCTYPE html>
