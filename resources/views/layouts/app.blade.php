@@ -104,6 +104,6 @@
   {{-- Floating WhatsApp button --}}
   <a class="wa-float" href="https://wa.me/{{ config('asya.whatsapp') }}" target="_blank" rel="noopener" aria-label="WhatsApp">{{ __('whatsapp') }}</a>
 
-  <script src="{{ asset('js/asya.js') }}?v=5" defer></script>
+  <script src="{{ asset('js/asya.js') }}?v=6" defer></script>
 </body>
 </html>

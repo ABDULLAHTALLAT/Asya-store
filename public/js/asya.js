@@ -1,14 +1,17 @@
 // Solid navbar after scrolling
 const nav = document.getElementById('nav');
 // (only on pages that have a hero)
-if (nav.hasAttribute('data-hero')) addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 60));
+if (nav && nav.hasAttribute('data-hero')) addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 60));
 
 // Mobile menu toggle
-document.getElementById('burger').onclick = (e) => { const open = document.getElementById('menu').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', open); };
+const burgerBtn = document.getElementById('burger');
+if (burgerBtn) burgerBtn.onclick = (e) => { const open = document.getElementById('menu').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', open); };
 
-// Slider logic
+// Slider logic (only on pages that have a slider)
+(() => {
 const slides = [...document.querySelectorAll('.slide')];
 const dots = document.getElementById('dots');
+if (!slides.length || !dots) return;
 let cur = 0;
 
 // Show one slide and highlight its dot
@@ -25,7 +28,10 @@ show(0);
 // Auto-advance every 6 seconds
 setInterval(() => show(cur + 1), 6000);
 
+})();
+
 // Close the drawer with its button or the Escape key
-function closeMenu() { document.getElementById('menu').classList.remove('open'); document.getElementById('burger').setAttribute('aria-expanded', 'false'); }
-document.getElementById('close').onclick = closeMenu;
+function closeMenu() { const m = document.getElementById('menu'), b = document.getElementById('burger'); if (m) m.classList.remove('open'); if (b) b.setAttribute('aria-expanded', 'false'); }
+const closeBtn = document.getElementById('close');
+if (closeBtn) closeBtn.onclick = closeMenu;
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
