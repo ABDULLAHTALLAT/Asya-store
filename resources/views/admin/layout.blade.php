@@ -29,7 +29,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow"><title>@yield('title', 'لوحة التحكم') ‹ آسية</title>
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/css/admin.css?v=6">
+  <link rel="stylesheet" href="/css/admin.css?v=7">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
