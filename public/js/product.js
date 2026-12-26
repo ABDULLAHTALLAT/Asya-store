@@ -1,4 +1,7 @@
+// Wrapped in a function so its names never clash with asya.js
+(() => {
 const box = document.getElementById('box');
+if (!box) return;
 const list = [...document.querySelectorAll('.p-thumbs img')].map((i) => i.src);
 let at = 0;
 const show = (n) => { at = (n + list.length) % list.length; box.querySelector('img').src = list[at]; };
@@ -23,3 +26,4 @@ document.querySelectorAll('[data-step]').forEach((b) => (b.onclick = () => {
 document.querySelectorAll('[data-slide]').forEach((b) => (b.onclick = () => {
   document.querySelector('.p-track').scrollBy({ left: Number(b.dataset.slide) * 300, behavior: 'smooth' });
 }));
+})();

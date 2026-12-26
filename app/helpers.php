@@ -19,3 +19,11 @@ function switch_url(string $locale): string
 
     return url('/'.$locale.($rest ? '/'.$rest : ''));
 }
+
+// Money / quantity for the dashboard: no decimals when the number is whole ("1,250" or "1,250.50").
+function money(float|int|string|null $n): string
+{
+    $n = (float) $n;
+
+    return number_format($n, abs($n - round($n)) < 0.005 ? 0 : 2);
+}

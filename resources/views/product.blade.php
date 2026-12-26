@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', $product->title().' | Asya')
-@section('desc', \Illuminate\Support\Str::limit($product->about() ?: $product->title(), 155))
+@section('desc', \Illuminate\Support\Str::limit($product->title().' - '.($product->about() ?: __('meta_shop')), 155))
 @section('og_type', 'product')
 @if($product->imageUrl())@section('og_image', $product->imageUrl())@endif
 {{-- Structured data so Google can show price and image --}}
@@ -50,5 +50,5 @@
 </section>
 @if($related->count())<section class="block"><h2>{{ $ar ? 'منتجات مشابهة' : 'Related products' }}</h2><div class="p-slider"><button type="button" data-slide="-1" aria-label="prev">←</button><div class="p-track" dir="ltr">@foreach($related as $p) @include('partials_card') @endforeach</div><button type="button" data-slide="1" aria-label="next">→</button></div></section>@endif
 <dialog id="box"><button type="button" data-go="close">✕</button><img alt=""><button type="button" data-go="-1">‹</button><button type="button" data-go="1">›</button><div class="box-strip">@foreach($photos as $url)<img src="{{ $url }}" alt="">@endforeach</div></dialog>
-<script src="{{ asset('js/product.js') }}?v=2" defer></script>
+<script src="{{ asset('js/product.js') }}?v=3" defer></script>
 @endsection
