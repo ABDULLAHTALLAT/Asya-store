@@ -15,6 +15,6 @@ class ProductImage extends Model
 
     public function url(): string
     {
-        return str_starts_with($this->path, 'products/') ? url('/media/'.$this->path) : img($this->path);
+        return Product::publicUrl($this->path);
     }
 }

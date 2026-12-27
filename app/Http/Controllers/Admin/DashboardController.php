@@ -147,6 +147,8 @@ class DashboardController extends Controller
 
     public function destroy(Product $product)
     {
+        Product::deleteUpload($product->image);
+        $product->images->each(fn ($i) => Product::deleteUpload($i->path));
         $product->delete();
 
         return redirect()->route('admin.products')->with('ok', 'تم حذف المنتج');
@@ -154,6 +156,7 @@ class DashboardController extends Controller
 
     public function destroyImage(ProductImage $image)
     {
+        Product::deleteUpload($image->path);
         $image->delete();
 
         return back()->with('ok', 'تم حذف الصورة');
@@ -229,14 +232,12 @@ class DashboardController extends Controller
         // A new main photo replaces the old one (uploaded files are deleted, bundled site photos are kept).
         if ($request->hasFile('main_image')) {
             $old = $product->image;
-            $product->update(['image' => $request->file('main_image')->store('products', 'public')]);
-            if ($old && str_starts_with($old, 'products/')) {
-                \Illuminate\Support\Facades\Storage::disk('public')->delete($old);
-            }
+            $product->update(['image' => Product::storeUpload($request->file('main_image'))]);
+            Product::deleteUpload($old);
         }
 
         foreach ($request->file('images', []) as $file) {
-            $path = $file->store('products', 'public');
+            $path = Product::storeUpload($file);
             // The first upload replaces an empty or logo placeholder.
             if (! $product->image || $product->image === 'logo-beige.png') {
                 $product->update(['image' => $path]);

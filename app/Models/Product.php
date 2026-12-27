@@ -122,6 +122,38 @@ class Product extends Model
             return null;
         }
 
-        return str_starts_with($this->image, 'products/') ? url('/media/'.$this->image) : img($this->image);
+        return self::publicUrl($this->image);
+    }
+
+    // Stored path -> URL. uploads/... = saved straight into public/ (no storage:link needed),
+    // products/... = older uploads in storage, anything else = bundled photo or full URL.
+    public static function publicUrl(string $path): string
+    {
+        return match (true) {
+            str_starts_with($path, 'uploads/') => url('/'.$path),
+            str_starts_with($path, 'products/') => url('/media/'.$path),
+            default => img($path),
+        };
+    }
+
+    // Save an uploaded photo directly into public/uploads/products and return its stored path.
+    public static function storeUpload(\Illuminate\Http\UploadedFile $file): string
+    {
+        $dir = public_path('uploads/products');
+        \Illuminate\Support\Facades\File::ensureDirectoryExists($dir, 0775);
+        $name = \Illuminate\Support\Str::random(24).'.'.($file->guessExtension() ?: 'jpg');
+        $file->move($dir, $name);
+
+        return 'uploads/products/'.$name;
+    }
+
+    // Delete a photo file, but only files we uploaded ourselves (never the bundled site photos).
+    public static function deleteUpload(?string $path): void
+    {
+        if ($path && str_starts_with($path, 'uploads/products/') && ! str_contains($path, '..')) {
+            @unlink(public_path($path));
+        } elseif ($path && str_starts_with($path, 'products/') && ! str_contains($path, '..')) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($path);
+        }
     }
 }

@@ -79,7 +79,7 @@
     @yield('body')
   </main>
 </div>
-<script src="/js/admin.js?v=6" defer></script>
+<script src="/js/admin.js?v=8" defer></script>
 @stack('scripts')
 </body>
 </html>

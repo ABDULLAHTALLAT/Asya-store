@@ -84,3 +84,22 @@ if (pc) {
   pc.addEventListener('input', run); run();
   document.querySelectorAll('[data-fill]').forEach((b) => b.addEventListener('click', () => { pc.querySelector('[name=meter_price]').value = b.dataset.fill; run(); }));
 }
+
+// Instant photo preview: shows the chosen picture before the form is saved
+(() => {
+  const main = document.getElementById('main-input');
+  const extra = document.getElementById('extra-input');
+  const show = (file) => URL.createObjectURL(file);
+  if (main) main.addEventListener('change', () => {
+    const img = document.getElementById('main-preview'), cap = document.getElementById('main-cap');
+    if (!main.files[0]) return;
+    img.src = show(main.files[0]); img.style.display = 'block'; cap.textContent = 'الصورة الجديدة (لسه ما اتحفظتش، دوس حفظ)';
+  });
+  if (extra) extra.addEventListener('change', () => {
+    const box = document.getElementById('extra-preview'); box.innerHTML = '';
+    [...extra.files].slice(0, 6).forEach((f) => {
+      const fig = document.createElement('figure'), im = document.createElement('img');
+      im.src = show(f); im.alt = ''; fig.append(im); box.append(fig);
+    });
+  });
+})();

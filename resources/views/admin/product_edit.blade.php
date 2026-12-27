@@ -46,10 +46,12 @@
 
       <section class="card"><h2>صور المنتج</h2>
         <div class="inline" style="align-items:flex-start;gap:16px">
-          @if($p->imageUrl())<figure style="margin:0;text-align:center"><img src="{{ $p->imageUrl() }}" alt="" style="width:110px;height:140px;object-fit:cover;border-radius:10px;display:block"><figcaption class="hint">الصورة الرئيسية الحالية</figcaption></figure>@endif
-          <label class="f" style="flex:1 1 240px">غيّر الصورة الرئيسية<input type="file" name="main_image" accept="image/*"><span class="hint">الصورة الجديدة بتحل محل الحالية بعد الحفظ (لحد 4 ميجا).</span></label>
+          @if($p->imageUrl())<figure style="margin:0;text-align:center"><img id="main-preview" src="{{ $p->imageUrl() }}" alt="" style="width:130px;height:165px;object-fit:cover;border-radius:10px;display:block"><figcaption class="hint" id="main-cap">الصورة الرئيسية الحالية</figcaption></figure>
+          @else<figure style="margin:0;text-align:center"><img id="main-preview" alt="" style="width:130px;height:165px;object-fit:cover;border-radius:10px;display:none;background:#eee"><figcaption class="hint" id="main-cap"></figcaption></figure>@endif
+          <label class="f" style="flex:1 1 240px">{{ $p->imageUrl() ? 'غيّر الصورة الرئيسية' : 'الصورة الرئيسية' }}<input type="file" name="main_image" id="main-input" accept="image/*"><span class="hint">بتظهر قدامك فورًا، وبتتحفظ لما تدوس «حفظ» (لحد 4 ميجا).</span></label>
         </div>
-        <label class="f" style="margin-top:14px">ضيف صور إضافية (لحد 6)<input type="file" name="images[]" accept="image/*" multiple></label></section>
+        <label class="f" style="margin-top:14px">ضيف صور إضافية (لحد 6)<input type="file" name="images[]" id="extra-input" accept="image/*" multiple></label>
+        <div class="gal" id="extra-preview" style="margin-top:10px"></div></section>
     </div>
 
     <aside style="position:sticky;top:64px">

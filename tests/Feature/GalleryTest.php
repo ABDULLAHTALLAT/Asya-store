@@ -7,7 +7,6 @@ use App\Models\ProductImage;
 use App\Models\Review;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class GalleryTest extends TestCase
@@ -23,18 +22,23 @@ class GalleryTest extends TestCase
         return $this->withSession(['asya_admin' => true]);
     }
 
-    public function test_new_main_photo_replaces_the_old_one_and_is_served_without_storage_link(): void
+    public function test_new_main_photo_replaces_the_old_one_and_is_saved_straight_into_public(): void
     {
         $p = Product::create(['name_ar' => 'إسدال', 'price' => 500, 'image' => 'p1.jpg']);
 
         $this->admin()->put('/admin/products/'.$p->id, ['name_ar' => 'إسدال', 'price' => 500, 'main_image' => UploadedFile::fake()->image('new.jpg', 600, 800)])->assertSessionHasNoErrors();
 
         $p->refresh();
-        $this->assertStringStartsWith('products/', $p->image);
-        $this->assertSame(url('/media/'.$p->image), $p->imageUrl());
-        $this->get('/media/'.$p->image)->assertOk();
+        $this->assertStringStartsWith('uploads/products/', $p->image);
+        $this->assertSame(url('/'.$p->image), $p->imageUrl());
+        $this->assertFileExists(public_path($p->image)); // saved straight into public/, no storage:link involved
 
-        Storage::disk('public')->delete($p->image);
+        // saving a second photo deletes the first file
+        $first = $p->image;
+        $this->admin()->put('/admin/products/'.$p->id, ['name_ar' => 'إسدال', 'price' => 500, 'main_image' => UploadedFile::fake()->image('b.jpg')]);
+        $this->assertFileDoesNotExist(public_path($first));
+
+        Product::deleteUpload($p->fresh()->image);
     }
 
     public function test_make_main_swaps_extra_photo_with_main(): void
