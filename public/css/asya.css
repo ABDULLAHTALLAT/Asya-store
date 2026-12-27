@@ -184,21 +184,21 @@ table { width: 100%; border-collapse: collapse; } td { padding: 8px; border-bott
 #box [data-go="-1"],#box [data-go="1"]{bottom:auto;top:40%}
 #box [data-go="-1"]{right:auto;left:8px}#box [data-go="1"]{left:auto;right:8px}
 
-/* ===== Product gallery: centered, thumbnails under the photo, zoom on hover and in the lightbox ===== */
-.p-top{display:block;max-width:780px;margin-inline:auto}
-.p-gallery{flex-direction:column;align-items:stretch;gap:14px}
-.p-main{order:1;width:100%;overflow:hidden;border-radius:14px;cursor:zoom-in;background:#f1e7d6}
-.p-main img{aspect-ratio:4/5;max-height:78vh;object-fit:cover;transition:transform .25s ease;transform-origin:var(--zx,50%) var(--zy,50%)}
-@media(hover:hover){.p-main:hover img{transform:scale(1.9)}}
-.p-thumbs{order:2;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:auto}
-.p-thumbs button{width:72px;border-radius:10px;overflow:hidden;opacity:.65;border:2px solid transparent}
+/* ===== Product page: gallery on one side (thumbnails beside the big photo), details on the other ===== */
+.p-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;max-width:1150px;margin-inline:auto;align-items:start}
+.p-gallery{display:flex;flex-direction:row;align-items:flex-start;gap:14px}
+.p-thumbs{display:grid;gap:10px;width:76px;flex:none;max-height:78vh;overflow-y:auto}
+.p-thumbs button{width:100%;border-radius:10px;overflow:hidden;opacity:.6;border:2px solid transparent;transition:opacity .2s,border-color .2s}
 .p-thumbs button.on{opacity:1;border-color:#830819}
 .p-thumbs button:only-child{display:none}
-.p-top>div:last-child{text-align:center;margin-top:26px}
-.p-buy,.p-share{justify-content:center}
-.p-rate{margin:4px 0 8px}
+.p-main{flex:1;min-width:0;overflow:hidden;border-radius:14px;cursor:zoom-in;background:#f1e7d6}
+.p-main img{aspect-ratio:4/5;max-height:78vh;object-fit:cover;transition:transform .25s ease;transform-origin:var(--zx,50%) var(--zy,50%)}
+@media(hover:hover){.p-main:hover img{transform:scale(1.9)}}
+.p-top>div:last-child{text-align:start;margin-top:0}
+.p-rate{margin:4px 0 8px}.p-rate .rating{justify-content:flex-start}
 #box{width:min(96vw,900px)}#box img{cursor:zoom-in;transition:transform .2s;transform-origin:var(--zx,50%) var(--zy,50%)}#box img.z{transform:scale(2.4);cursor:zoom-out}
 #box .box-strip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+@media(max-width:760px){.p-top{grid-template-columns:minmax(0,1fr);gap:26px}.p-thumbs{width:56px;max-height:60vh}}
 /* stars */
 .rating{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
 .rate{position:relative;display:inline-block;direction:ltr;color:#d9cdbb;letter-spacing:2px;line-height:1;font-size:1.05em}

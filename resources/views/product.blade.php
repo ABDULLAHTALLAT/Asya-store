@@ -53,5 +53,5 @@
 </section>
 @if($related->count())<section class="block"><h2>{{ $ar ? 'منتجات مشابهة' : 'Related products' }}</h2><div class="p-slider"><button type="button" data-slide="-1" aria-label="prev">←</button><div class="p-track" dir="ltr">@foreach($related as $p) @include('partials_card') @endforeach</div><button type="button" data-slide="1" aria-label="next">→</button></div></section>@endif
 <dialog id="box"><button type="button" data-go="close">✕</button><img alt=""><button type="button" data-go="-1">‹</button><button type="button" data-go="1">›</button><div class="box-strip">@foreach($photos as $url)<img src="{{ $url }}" alt="">@endforeach</div></dialog>
-<script src="{{ asset('js/product.js') }}?v=4" defer></script>
+<script src="{{ asset('js/product.js') }}?v=5" defer></script>
 @endsection

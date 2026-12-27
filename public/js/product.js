@@ -8,15 +8,28 @@ const mainBtn = document.querySelector('[data-main]');
 const mainImg = mainBtn ? mainBtn.querySelector('img') : null;
 let at = 0;
 const show = (n) => { at = (n + list.length) % list.length; bigImg.classList.remove('z'); bigImg.src = list[at]; };
-// Thumbnails swap the big photo on the page; clicking the big photo opens the lightbox
+// Thumbnails choose the big photo; the photos also change by themselves every few seconds
 const thumbs = [...document.querySelectorAll('[data-t]')];
-thumbs.forEach((b) => (b.onclick = () => {
-  at = Number(b.dataset.t);
+const select = (i) => {
+  at = (i + list.length) % list.length;
   if (mainImg) mainImg.src = list[at];
-  thumbs.forEach((t) => t.classList.toggle('on', t === b));
-}));
+  thumbs.forEach((t, k) => t.classList.toggle('on', k === at));
+};
+let timer = null;
+const stop = () => { clearInterval(timer); timer = null; };
+const play = () => {
+  stop();
+  if (list.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => select(at + 1), 3500);
+};
+thumbs.forEach((b) => (b.onclick = () => { select(Number(b.dataset.t)); play(); }));
+document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
+box.addEventListener('close', () => { select(at); play(); });
+play();
 if (mainBtn) {
-  mainBtn.onclick = () => { show(at); box.showModal(); };
+  mainBtn.onclick = () => { stop(); show(at); box.showModal(); };
+  // Pause while the mouse is on the photo (zooming), continue when it leaves
+  mainBtn.addEventListener('mouseenter', stop);
+  mainBtn.addEventListener('mouseleave', play);
   // Zoom follows the mouse (desktop hover)
   mainBtn.addEventListener('mousemove', (e) => {
     const r = mainBtn.getBoundingClientRect();
