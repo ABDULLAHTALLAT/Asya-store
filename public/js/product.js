@@ -2,17 +2,42 @@
 (() => {
 const box = document.getElementById('box');
 if (!box) return;
-const list = [...document.querySelectorAll('.p-thumbs img')].map((i) => i.src);
+const list = [...box.querySelectorAll('.box-strip img')].map((i) => i.src);
+const bigImg = box.querySelector('img');
+const mainBtn = document.querySelector('[data-main]');
+const mainImg = mainBtn ? mainBtn.querySelector('img') : null;
 let at = 0;
-const show = (n) => { at = (n + list.length) % list.length; box.querySelector('img').src = list[at]; };
-document.querySelectorAll('[data-i]').forEach((b) => (b.onclick = () => { show(Number(b.dataset.i)); box.showModal(); }));
+const show = (n) => { at = (n + list.length) % list.length; bigImg.classList.remove('z'); bigImg.src = list[at]; };
+// Thumbnails swap the big photo on the page; clicking the big photo opens the lightbox
+const thumbs = [...document.querySelectorAll('[data-t]')];
+thumbs.forEach((b) => (b.onclick = () => {
+  at = Number(b.dataset.t);
+  if (mainImg) mainImg.src = list[at];
+  thumbs.forEach((t) => t.classList.toggle('on', t === b));
+}));
+if (mainBtn) {
+  mainBtn.onclick = () => { show(at); box.showModal(); };
+  // Zoom follows the mouse (desktop hover)
+  mainBtn.addEventListener('mousemove', (e) => {
+    const r = mainBtn.getBoundingClientRect();
+    mainBtn.style.setProperty('--zx', ((e.clientX - r.left) / r.width * 100) + '%');
+    mainBtn.style.setProperty('--zy', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+}
+// Tap the photo inside the lightbox to zoom in or out
+bigImg.addEventListener('click', (e) => {
+  const r = bigImg.getBoundingClientRect();
+  bigImg.style.setProperty('--zx', ((e.clientX - r.left) / r.width * 100) + '%');
+  bigImg.style.setProperty('--zy', ((e.clientY - r.top) / r.height * 100) + '%');
+  bigImg.classList.toggle('z');
+});
 box.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => (b.dataset.go === 'close' ? box.close() : show(at + Number(b.dataset.go)))));
 
 // الصورة المعروضة في الجاليري بتتحدد في الشريط اللي تحت
 const strip = [...box.querySelectorAll('.box-strip img')];
 const mark = () => strip.forEach((img, i) => img.classList.toggle('on', i === at));
 strip.forEach((img, i) => (img.onclick = () => { show(i); mark(); }));
-document.querySelectorAll('[data-i], [data-go]').forEach((b) => b.addEventListener('click', mark));
+document.querySelectorAll('[data-main], [data-go]').forEach((b) => b.addEventListener('click', mark));
 // أسهم الكيبورد للتنقل بين الصور
 box.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { show(at + (e.key === 'ArrowRight' ? 1 : -1)); mark(); }

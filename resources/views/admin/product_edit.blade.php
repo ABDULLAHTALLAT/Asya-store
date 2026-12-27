@@ -45,7 +45,11 @@
       </section>
 
       <section class="card"><h2>صور المنتج</h2>
-        <label class="f">ارفع صور جديدة (لحد 6، أول صورة تبقى الرئيسية لو مفيش)<input type="file" name="images[]" accept="image/*" multiple></label></section>
+        <div class="inline" style="align-items:flex-start;gap:16px">
+          @if($p->imageUrl())<figure style="margin:0;text-align:center"><img src="{{ $p->imageUrl() }}" alt="" style="width:110px;height:140px;object-fit:cover;border-radius:10px;display:block"><figcaption class="hint">الصورة الرئيسية الحالية</figcaption></figure>@endif
+          <label class="f" style="flex:1 1 240px">غيّر الصورة الرئيسية<input type="file" name="main_image" accept="image/*"><span class="hint">الصورة الجديدة بتحل محل الحالية بعد الحفظ (لحد 4 ميجا).</span></label>
+        </div>
+        <label class="f" style="margin-top:14px">ضيف صور إضافية (لحد 6)<input type="file" name="images[]" accept="image/*" multiple></label></section>
     </div>
 
     <aside style="position:sticky;top:64px">
@@ -70,7 +74,9 @@
 @unless($isNew)
   @if($p->images->count())
   <section class="card"><h2>صور إضافية</h2><div class="gal">
-    @foreach($p->images as $image)<figure><img src="{{ $image->url() }}" alt="" loading="lazy"><form method="POST" action="{{ route('admin.images.destroy', $image) }}" data-confirm="حذف الصورة؟">@csrf @method('DELETE')<button class="btn sm red" style="margin-top:6px">حذف</button></form></figure>@endforeach
+    @foreach($p->images as $image)<figure><img src="{{ $image->url() }}" alt="" loading="lazy">
+      <form method="POST" action="{{ route('admin.images.main', $image) }}" style="margin-top:6px">@csrf<button class="btn sm line">رئيسية</button></form>
+      <form method="POST" action="{{ route('admin.images.destroy', $image) }}" data-confirm="حذف الصورة؟">@csrf @method('DELETE')<button class="btn sm red" style="margin-top:4px">حذف</button></form></figure>@endforeach
   </div></section>@endif
   @if($p->reviews->count())
   <section class="card"><h2>التقييمات</h2>

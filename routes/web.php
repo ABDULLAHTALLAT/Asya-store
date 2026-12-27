@@ -18,6 +18,9 @@ Route::middleware(SecurityHeaders::class)->group(function () {
     Route::get('/robots.txt', [SeoController::class, 'robots']);
 
     // Visitors landing on "/" go to the Arabic site.
+    // Uploaded product photos.
+    Route::get('/media/products/{file}', [\App\Http\Controllers\MediaController::class, 'product'])->where('file', '[A-Za-z0-9._-]+');
+
     Route::redirect('/', '/ar');
 
     // Public pages, available in /ar and /en.
@@ -53,6 +56,7 @@ Route::middleware(SecurityHeaders::class)->group(function () {
         Route::put('/products/{product}', [DashboardController::class, 'update'])->name('update');
         Route::delete('/products/{product}', [DashboardController::class, 'destroy'])->name('destroy');
         Route::delete('/images/{image}', [DashboardController::class, 'destroyImage'])->name('images.destroy');
+        Route::post('/images/{image}/main', [DashboardController::class, 'makeMain'])->name('images.main');
 
         // Orders and reviews
         Route::get('/orders', [DashboardController::class, 'orders'])->name('orders');

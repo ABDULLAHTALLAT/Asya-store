@@ -98,6 +98,23 @@ class Product extends Model
         return 'https://wa.me/'.config('asya.whatsapp').'?text='.rawurlencode($text);
     }
 
+    // Approved reviews only. Load `reviews` first (->with('reviews')) to avoid extra queries.
+    public function approvedReviews()
+    {
+        return $this->reviews->where('approved', true);
+    }
+
+    public function ratingCount(): int
+    {
+        return $this->approvedReviews()->count();
+    }
+
+    // Average stars (0 when nobody reviewed yet).
+    public function ratingAvg(): float
+    {
+        return $this->ratingCount() ? round($this->approvedReviews()->avg('stars'), 1) : 0.0;
+    }
+
     // Image URL: uploaded file, public/images file, or a full URL.
     public function imageUrl(): ?string
     {
@@ -105,6 +122,6 @@ class Product extends Model
             return null;
         }
 
-        return str_starts_with($this->image, 'products/') ? asset('storage/'.$this->image) : img($this->image);
+        return str_starts_with($this->image, 'products/') ? url('/media/'.$this->image) : img($this->image);
     }
 }

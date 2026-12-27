@@ -159,6 +159,22 @@ class DashboardController extends Controller
         return back()->with('ok', 'تم حذف الصورة');
     }
 
+    // Swap: the chosen extra photo becomes the main one and the old main goes to the extras.
+    public function makeMain(ProductImage $image)
+    {
+        $product = $image->product;
+        $old = $product->image;
+        $product->update(['image' => $image->path]);
+
+        if ($old && $old !== 'logo-beige.png') {
+            $image->update(['path' => $old]);
+        } else {
+            $image->delete();
+        }
+
+        return back()->with('ok', 'تم تغيير الصورة الرئيسية');
+    }
+
     public function approveReview(Review $review)
     {
         $review->update(['approved' => true]);
@@ -187,14 +203,15 @@ class DashboardController extends Controller
             'stock' => 'nullable|integer|min:0',
             'old_price' => 'nullable|numeric|gt:price|max:1000000',
             'labor_cost' => 'nullable|numeric|min:0|max:1000000',
+            'main_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
             'images' => 'nullable|array|max:6',
-            'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
+            'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:4096',
             'recipe' => 'nullable|array|max:40',
             'recipe.*.material_id' => 'nullable|integer|exists:materials,id',
             'recipe.*.qty' => 'nullable|numeric|min:0|max:100000',
         ]);
         $recipe = $data['recipe'] ?? [];
-        unset($data['images'], $data['recipe']);
+        unset($data['images'], $data['recipe'], $data['main_image']);
         $data['labor_cost'] = $data['labor_cost'] ?? 0;
         $product->fill($data + ['is_best_seller' => $request->boolean('is_best_seller')])->save();
 
@@ -207,6 +224,15 @@ class DashboardController extends Controller
                 }
             }
             $product->materials()->sync($sync);
+        }
+
+        // A new main photo replaces the old one (uploaded files are deleted, bundled site photos are kept).
+        if ($request->hasFile('main_image')) {
+            $old = $product->image;
+            $product->update(['image' => $request->file('main_image')->store('products', 'public')]);
+            if ($old && str_starts_with($old, 'products/')) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($old);
+            }
         }
 
         foreach ($request->file('images', []) as $file) {

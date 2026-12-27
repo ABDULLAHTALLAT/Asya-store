@@ -5,27 +5,30 @@
 @if($product->imageUrl())@section('og_image', $product->imageUrl())@endif
 {{-- Structured data so Google can show price and image --}}
 @push('head')
-<script type="application/ld+json">{!! json_encode([
+<script type="application/ld+json">{!! json_encode(array_filter([
   '@context' => 'https://schema.org', '@type' => 'Product', 'name' => $product->title(),
   'description' => $product->about(), 'image' => $product->imageUrl(), 'brand' => ['@type' => 'Brand', 'name' => 'Asya'],
-  'offers' => ['@type' => 'Offer', 'priceCurrency' => 'EGP', 'price' => (string) $product->price, 'availability' => 'https://schema.org/InStock', 'url' => url()->current()],
-], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
+  'aggregateRating' => $product->ratingCount() ? ['@type' => 'AggregateRating', 'ratingValue' => $product->ratingAvg(), 'reviewCount' => $product->ratingCount()] : null,
+  'offers' => ['@type' => 'Offer', 'priceCurrency' => 'EGP', 'price' => (string) $product->price, 'availability' => 'https://schema.org/InStock', 'url' => url()->current()]
+]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
 @endpush
 @section('content')
 @php($ar = app()->getLocale() === 'ar')
+@php($p = $product)
 @php($reviews = $product->reviews->where('approved', true))
 @php($photos = collect([$product->imageUrl()])->merge($product->images->map->url())->filter()->values())
 <div class="p-banner"><h1>{{ $product->title() }}</h1><p><a href="{{ l() }}">{{ __('home') }}</a> / <a href="{{ l('/shop') }}">{{ __('shop') }}</a> / {{ $product->title() }}</p></div>
 <section class="block p-top">
   <div class="p-gallery">
-    <div class="p-thumbs">@foreach($photos as $url)<button type="button" data-i="{{ $loop->index }}"><img src="{{ $url }}" alt=""></button>@endforeach</div>
-    <button type="button" class="p-main" data-i="0">
+    <div class="p-thumbs">@foreach($photos as $url)<button type="button" data-t="{{ $loop->index }}" @class(['on' => $loop->first]) aria-label="{{ $loop->iteration }}"><img src="{{ $url }}" alt=""></button>@endforeach</div>
+    <button type="button" class="p-main" data-main aria-label="{{ $ar ? 'تكبير الصورة' : 'Zoom image' }}">
       @if($product->old_price > $product->price)<span class="sale">-{{ round(100 - $product->price / $product->old_price * 100) }}%</span>@endif
       <img src="{{ $photos->first() }}" alt="{{ $product->title() }}" fetchpriority="high">
     </button>
   </div>
   <div>
     <h2 class="p-name">{{ $product->title() }}</h2>
+    <p class="p-rate">@include('partials_stars')</p>
     <p class="p-price">@if($product->old_price > $product->price)<del>{{ number_format($product->old_price) }} {{ __('currency') }}</del>@endif <b>{{ number_format($product->price) }} {{ __('currency') }}</b></p>
     {{-- عداد الكمية وزر الطلب جنب بعض --}}
     <form class="p-buy" action="{{ l('/order/'.$product->id) }}" target="_blank">
@@ -50,5 +53,5 @@
 </section>
 @if($related->count())<section class="block"><h2>{{ $ar ? 'منتجات مشابهة' : 'Related products' }}</h2><div class="p-slider"><button type="button" data-slide="-1" aria-label="prev">←</button><div class="p-track" dir="ltr">@foreach($related as $p) @include('partials_card') @endforeach</div><button type="button" data-slide="1" aria-label="next">→</button></div></section>@endif
 <dialog id="box"><button type="button" data-go="close">✕</button><img alt=""><button type="button" data-go="-1">‹</button><button type="button" data-go="1">›</button><div class="box-strip">@foreach($photos as $url)<img src="{{ $url }}" alt="">@endforeach</div></dialog>
-<script src="{{ asset('js/product.js') }}?v=3" defer></script>
+<script src="{{ asset('js/product.js') }}?v=4" defer></script>
 @endsection

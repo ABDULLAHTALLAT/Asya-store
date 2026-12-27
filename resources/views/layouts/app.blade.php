@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ asset('css/asya.css') }}?v=5">
+  <link rel="stylesheet" href="{{ asset('css/asya.css') }}?v=6">
 
   {{-- Structured data: brand + website --}}
   <script type="application/ld+json">{!! json_encode([
